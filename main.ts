@@ -1,7 +1,7 @@
 import{mkdirSync as M,readdirSync as D,readFileSync as R,writeFileSync as W}from'fs';
 const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env;
 const F=c=>({e:c}),E=v=>v&&v.e,V=F('#VALUE!'),J=F('#DIV/0!'),K=F('#REF!'),A=F('#N/A'),U=F('#NUM!'),Y=F('#CIRC!'),Z=F('#NAME?'),fl=Math.floor;
-const T=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)|([A-Za-z_]\w*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
+const T=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 const a=s=>[s.charCodeAt(0)-64,+s.slice(1)];
 const rg=s=>{const[p,q=p]=s.replace(/\$/g,'').split(':').map(a);return[Math.min(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[0],q[0]),Math.max(p[1],q[1]),p===q]};
 function parse(src){const ts=[],rf=[];let m,i=0;
@@ -21,7 +21,7 @@ function wb(text){
 const cells=[];
 for(const l of text.split('\n')){if(!l)continue;
 const[f,s]=l.split('\t'),x={c:f.charCodeAt(0)-64,r:+f.slice(1),f};
-if(s[0]==='=')[x.a,x.w]=parse(s.slice(1));else x.v=s[0]==="'"?s.slice(1):{TRUE:true,FALSE:false}[s]??(/^-?\d+\.?\d*$/.test(s)?+s:s);
+if(s[0]==='=')[x.a,x.w]=parse(s.slice(1));else x.v=s[0]==="'"?s.slice(1):{TRUE:true,FALSE:false}[s]??(/^-?\d+(\.\d+)?$/.test(s)?+s:s);
 cells[x.r*32+x.c]=x}
 const fs=cells.filter(x=>x&&x.a);
 for(const f of fs){const o=new Set();for(const w of f.w)for(let r=w[1];r<=w[3];r++)for(let c=w[0];c<=w[2];c++){const g=cells[r*32+c];g?.a&&o.add(g)}f.d=o}
