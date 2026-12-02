@@ -59,13 +59,13 @@ LEN:a=>{if(C(a,1,1))return V;const t=S(ev(a[0]));return E(t)?t:t.length},
 DATE:a=>{if(C(a,3,3))return V;const p=a.map(H);const e=p.find(E);if(e)return e;if(p[0]<1900||p[0]>9999)return U;const mo=p[0]*12+p[1]-1,yy=fl(mo/12),s=Date.UTC(yy,mo-yy*12,1)/864e5+25569+p[2]-1;return s>=61&&s<=2958465?s:U},
 YEAR:a=>part(a,0),MONTH:a=>part(a,1),DAY:a=>part(a,2)};
 const lk=(v,l,t)=>{let f=-1;const w=rk(v);for(let k=0;k<l.length;k++){const x=l[k];if(x==null||E(x)||rk(x)!==w)continue;const o=od(x,v);if(!t){if(!o)return k}else if(t>0?o<=0:o>=0)f=k;else break}return f};
-function ev(n){const k=n[0];return k==='l'?n[1]:k==='g'?n[1][4]?get(n[1][0],n[1][1]):V:k==='n'?n[1]==='+'?ev(n[2]):(x=>E(x)?x:x===0?0:-x)(N(ev(n[2]))):k==='p'?bn('/',N(ev(n[1])),100):k==='f'?G[n[1]]?G[n[1]](n[2]):Z:bn(n[1],ev(n[2]),ev(n[3]))}
-function bn(o,a,b){if(o==='&'){const s=S(a),t=S(b);return E(s)?s:E(t)?t:s+t}
-if('<=>'.includes(o[0])){if(E(a))return a;if(E(b))return b;const c=od(a,b);return o==='='?c===0:o==='<>'?c!==0:o==='<'?c<0:o==='>'?c>0:o==='<='?c<=0:c>=0}
+function ev(n){const k=n[0];return k=='l'?n[1]:k=='g'?n[1][4]?get(n[1][0],n[1][1]):V:k=='n'?n[1]=='+'?ev(n[2]):(x=>E(x)?x:-x||0)(N(ev(n[2]))):k=='p'?bn('/',N(ev(n[1])),100):k=='f'?G[n[1]]?G[n[1]](n[2]):Z:bn(n[1],ev(n[2]),ev(n[3]))}
+function bn(o,a,b){if(o=='&'){const s=S(a),t=S(b);return E(s)?s:E(t)?t:s+t}
+if('<=>'.includes(o[0])){if(E(a))return a;if(E(b))return b;const c=od(a,b);return o=='='?c===0:o=='<>'?c!==0:o==='<'?c<0:o==='>'?c>0:o==='<='?c<=0:c>=0}
 const x=N(a);if(E(x))return x;const y=N(b);if(E(y))return y;
-if(o==='/')return y===0?J:fin(x/y);
-if(o==='^'){if(x===0)return y===0?U:y<0?J:0;const p=x**y;return p!==p?U:fin(p)}
+if(o=='/')return y===0?J:fin(x/y);
+if(o=='^'){if(x===0)return y===0?U:y<0?J:0;const p=x**y;return p!==p?U:fin(p)}
 return fin(o==='+'?x+y:o==='-'?x-y:x*y)}
-const fmt=v=>E(v)?v.e:v===true?'TRUE':v===false?'FALSE':typeof v==='string'?JSON.stringify(v):''+v;
+const fmt=v=>E(v)?v.e:v===!0?'TRUE':v===!1?'FALSE':typeof v==='string'?JSON.stringify(v):''+v;
 return fs.map(x=>x.f+'\t'+fmt(get(x.c,x.r))+'\n').join('')}
 for(const id of D(I).sort())M(O+'/'+id,{recursive:true}),W(O+'/'+id+'/values.txt',wb(R(I+'/'+id+'/workbook.txt','utf8')));
